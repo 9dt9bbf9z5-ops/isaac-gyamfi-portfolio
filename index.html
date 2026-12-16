@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Isaac Gyamfi — visual artist working across painting, drawing, sculpture and mixed media.">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Isaac Gyamfi — Visual Artist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="header"><a class="logo" href="#home">IG<span>.</span></a><nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><button id="adminOpen" class="outline">Artist login</button></nav></header>
+<main>
+<section class="hero" id="home"><div><p class="eyebrow">INDEPENDENT VISUAL ARTIST · KUMASI, GHANA</p><h1>Isaac<br><em>Gyamfi.</em></h1><p class="lead">Exploring identity, form and the spaces between art, architecture and the human experience.</p><a class="underlink" href="#work">Explore selected work <span>↘</span></a></div><div class="hero-visual"><div class="art-composition"><span>PORTFOLIO / 2026</span><div class="shape"></div><small>PAINTING · DRAWING · SCULPTURE</small></div></div></section>
+<section class="work section" id="work"><div class="heading"><div><p class="eyebrow">A SELECTION OF PRACTICE</p><h2>Selected work<span>.</span></h2></div><p class="muted">A growing collection of studies, experiments and finished works.</p></div><div class="filters" id="filters"><button class="filter active" data-cat="All">All work</button><button class="filter" data-cat="Painting">Painting</button><button class="filter" data-cat="Drawing">Drawing</button><button class="filter" data-cat="Sculpture">Sculpture</button><button class="filter" data-cat="Mixed Media">Mixed media</button><button class="filter" data-cat="Other">Other</button></div><div id="gallery" class="gallery"><div class="empty"><p class="eyebrow">PORTFOLIO LOADING</p><h3>Preparing the gallery…</h3></div></div></section>
+<section class="about"><div class="section about-grid" id="about"><div><p class="eyebrow">A LITTLE ABOUT ME</p><h2>Art is a way<br>of <em>thinking.</em></h2></div><div><p class="large">I am Isaac Gyamfi, a visual artist developing a practice across painting, drawing, sculpture and mixed media.</p><p class="muted bodycopy">My work is an ongoing exploration of visual language, material, structure and the human figure. This portfolio documents that journey — from experiments and studies to completed works.</p><p class="eyebrow about-foot">BASED IN KUMASI, GHANA · AVAILABLE FOR SELECT COMMISSIONS</p></div></div></section>
+<section class="contact section" id="contact"><p class="eyebrow">LET'S CONNECT</p><h2>Have a project<br>in <em>mind?</em></h2><p class="muted contact-copy">For artwork enquiries, portrait commissions, exhibitions and collaborations, get in touch.</p><a class="contact-button" id="contactLink" href="mailto:your-email@example.com">Start a conversation <span>↗</span></a></section>
+</main><footer><a class="logo" href="#home">IG<span>.</span></a><p>© <span id="year"></span> Isaac Gyamfi. All rights reserved.</p><a href="#home">Back to top ↑</a></footer>
+
+<dialog id="adminDialog" class="modal"><div class="modal-head"><div><p class="eyebrow">PRIVATE ARTIST AREA</p><h2 id="modalTitle">Artist login</h2></div><button class="x" id="closeAdmin">×</button></div><div class="modal-body">
+<div id="setupNotice" class="notice hidden">Website setup is not complete yet. Follow the README to connect your Supabase project, then refresh this page.</div>
+<form id="loginForm" class="stack"><label>Email<input type="email" id="loginEmail" autocomplete="username" required></label><label>Password<input type="password" id="loginPassword" autocomplete="current-password" required></label><button class="darkbtn" type="submit">Log in</button><p class="hint">Only your authorised artist account can manage this portfolio.</p></form>
+<div id="dashboard" class="hidden"><div class="dash-top"><p class="muted" id="signedInAs"></p><button class="outline" id="logout">Log out</button></div>
+<form id="artForm" class="stack"><h3>Add a new artwork</h3><label>Artwork title<input id="artTitle" maxlength="100" required placeholder="e.g. The Quiet Architecture"></label><div class="two"><label>Category<select id="artCategory"><option>Painting</option><option>Drawing</option><option>Sculpture</option><option>Mixed Media</option><option>Other</option></select></label><label>Year<input id="artYear" type="number" min="1900" max="2100" placeholder="2026"></label></div><label>Medium / materials<input id="artMedium" maxlength="140" placeholder="e.g. Graphite on paper"></label><label>Dimensions<input id="artDimensions" maxlength="100" placeholder="e.g. A3 / 29.7 × 42 cm"></label><label>Description<textarea id="artDescription" rows="4" maxlength="1000" placeholder="Tell visitors about this artwork…"></textarea></label><label>Artwork image<input id="artImage" type="file" accept="image/jpeg,image/png,image/webp" required><span class="hint">JPG, PNG or WebP. Use a clear, well-lit photograph.</span></label><button class="darkbtn" type="submit" id="publishBtn">Publish artwork</button><p id="formMessage" class="hint" role="status"></p></form><hr><h3>Manage published work</h3><div id="manageList" class="manage-list"></div></div>
+</div></dialog>
+<dialog id="detailDialog" class="detail-modal"><button class="x detail-x" id="closeDetail">×</button><div id="detailContent"></div></dialog>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
